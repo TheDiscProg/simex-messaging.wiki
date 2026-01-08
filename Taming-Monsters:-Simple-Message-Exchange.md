@@ -65,7 +65,7 @@ Lets break down what each of the properties are:
     * Insert - similar to POST in REST, or INSERT in SQL, used for adding new information.
     * Delete - similar to DELETE in REST, or DELETE or DROP in SQL, used for deleting data.
     * Process - used for executing some process or computation in the backend services, regardless of whether this results in a change in the backend.
-* Response - used for sending back a response.
+    * Response - used for sending back a response.
 * Entity - this is optional, but if a service can handle multiple business objects or entities, this can be used - see description below.
 * Timestamp - this is optional and up to the engineers to decide what this string should be. It could be a the number of seconds since epoch, or a date time stamp that is human readable. 
 * Version - Set to default “v1” to indicate version 1. See below for more information.
