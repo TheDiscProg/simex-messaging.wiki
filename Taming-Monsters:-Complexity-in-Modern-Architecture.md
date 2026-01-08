@@ -26,7 +26,7 @@ This is not to say that cloud services are inherently insecure. Cloud service pr
 
 # Breaking Relational Database
 Relational databases have been a game-changer in computing and data management for some time. They’ve made sure our data stays consistent with ACID properties, kept things organised with foreign key constraints, and helped us model data in a structured way. Plus, they’ve given us a neat way to query and update data. But, it seems like these benefits are sometimes lost when we use micro-services that only access, or should in theory, a single table, and it is the software code doing the heavy lifting to enforce ACID properties.
-In addition, there is a wide adoption of non-relational databases in the micro-service world to provide low-latency and high-availability that become eventually consistent. In many of these cases, it becomes the responsibility of the application to check for and enforce data consistency, which introduces complexity on the code base.
+In addition, there is a wide adoption of non-relational databases in the micro-service world to provide low-latency and high-availability that become eventually consistent. In many of these cases, it becomes the responsibility of the application to check for and enforce data consistency, which introduces complexity in the code base.
 
 
 # In Conclusion
