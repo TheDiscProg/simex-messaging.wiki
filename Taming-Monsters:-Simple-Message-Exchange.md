@@ -10,6 +10,7 @@ Lets start with defining the goal of network communication that we should aim to
 * Adding or removing a service should not require any changes to the gateway configuration.
 * The request/response message should contain all the information needed for humans to understand; for example, who it is from, for whom, and what the request is - there should be no reliance on information outside of the message, such as the HTTP method, the URL, the message queue name or exchange, etc.
 This does mean, that once the gateway or the load balancer is configured and installed, it should not require any further changes nor modifications unless they are specific to the gateway’s software.
+* Services that are Internet facing, i.e. that handle requests from the Internet, should never have a connection to data storage or databases that would compromise data in the event of compromised systems.
 
 # Simple Message Exchange (Simex) API
 So, how do we achieve the above goals? One way is by using the Simex message API. There is a single format for all types of requests and responses. In this section, I will describe the format using both Scala case class and the JSON format.
