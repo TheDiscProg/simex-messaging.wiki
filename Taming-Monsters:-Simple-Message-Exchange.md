@@ -60,11 +60,11 @@ And in JSON:
 Lets break down what each of the properties are:
 * Resource - this is the name of the service that handles the request; one can compare the resource to the URL.
 * Method - The following methods are supported:
-*>  Select - similar to GET in REST, or SELECT in SQL, used for getting data.
-* Update - similar to PUT in REST, or UPDATE in SQL, used for updating.
-* Insert - similar to POST in REST, or INSERT in SQL, used for adding new information.
-* Delete - similar to DELETE in REST, or DELETE or DROP in SQL, used for deleting data.
-* Process - used for executing some process or computation in the backend services, regardless of whether this results in a change in the backend.
+    * Select - similar to GET in REST, or SELECT in SQL, used for getting data.
+    * Update - similar to PUT in REST, or UPDATE in SQL, used for updating.
+    * Insert - similar to POST in REST, or INSERT in SQL, used for adding new information.
+    * Delete - similar to DELETE in REST, or DELETE or DROP in SQL, used for deleting data.
+    * Process - used for executing some process or computation in the backend services, regardless of whether this results in a change in the backend.
 * Response - used for sending back a response.
 * Entity - this is optional, but if a service can handle multiple business objects or entities, this can be used - see description below.
 * Timestamp - this is optional and up to the engineers to decide what this string should be. It could be a the number of seconds since epoch, or a date time stamp that is human readable. 
