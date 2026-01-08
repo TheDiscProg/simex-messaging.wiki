@@ -26,9 +26,9 @@ This is not to say that cloud services are inherently insecure. Cloud service pr
 
 # Breaking Relational Database
 Relational databases have been a game-changer in computing and data management for some time. They’ve made sure our data stays consistent with ACID properties, kept things organised with foreign key constraints, and helped us model data in a structured way. Plus, they’ve given us a neat way to query and update data. But, it seems like these benefits are sometimes lost when we use micro-services that only access, or should in theory, a single table, and it is the software code doing the heavy lifting to enforce ACID properties.
-As a result of this, there is a wide adoption of non-relational databases in the micro-service world.
-Now, I’m not saying non-relational databases are useless—they’re great for different things! Relational databases were built to grow vertically, while some NoSQL databases are designed to spread out and grow horizontally. It’s easy to add more columns without messing with the existing schema, and so on.
+In addition, there is a wide adoption of non-relational databases in the micro-service world to provide low-latency and high-availability that become eventually consistent. In many of these cases, it becomes the responsibility of the application to check for and enforce data consistency, which introduces complexity on the code base.
+
 
 # In Conclusion
-In this article, I’ve touched on some of the complexities that software engineers often deal with. After all, we are modelling in code what is a complex business processes. And while we can’t avoid these complexities, they do mean our projects take longer to get ready and out there. Plus, they can sneak in bugs that are a real pain to track down and fix.
+In this article, I’ve touched on some of the complexities that software engineers often deal with. After all, we are modelling in code what is a complex business processes. And while we can’t avoid these complexities, they do mean our projects take longer to get ready. Plus, they can sneak in bugs that can be a real pain to track down and fix.
 In the follow-up articles, I’ll discuss a messaging API called SIMEX and an architecture that tries to tackle both the network’s complexity and the security headaches, the monsters. However, there is no silver bullet!
