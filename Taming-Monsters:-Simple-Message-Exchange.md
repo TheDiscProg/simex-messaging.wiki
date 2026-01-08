@@ -8,7 +8,7 @@ Lets start with defining the goal of network communication that we should aim to
 * There should be a single API for collecting responses, regardless of what the original request was.
 * The request/response should be separated so that a client, whether it is a mobile app, SPA, or some other device, can send multiple requests and pick up the response as and when needed.
 * Adding or removing a service should not require any changes to the gateway configuration.
-* The request/response message should contain all the information needed for humans to understand who it is from, for whom, and what the message is - there should be no reliance on information outside of the message, such as the HTTP method, the URL, the message queue name or exchange, etc.
+* The request/response message should contain all the information needed for humans to understand; for example, who it is from, for whom, and what the request is - there should be no reliance on information outside of the message, such as the HTTP method, the URL, the message queue name or exchange, etc.
 This does mean, that once the gateway or the load balancer is configured and installed, it should not require any further changes nor modifications unless they are specific to the gateway’s software.
 
 # Simple Message Exchange (Simex) API
