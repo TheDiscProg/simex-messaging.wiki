@@ -60,7 +60,7 @@ And in JSON:
 Lets break down what each of the properties are:
 * Resource - this is the name of the service that handles the request; one can compare the resource to the URL.
 * Method - The following methods are supported:
-* Select - similar to GET in REST, or SELECT in SQL, used for getting data.
+*>  Select - similar to GET in REST, or SELECT in SQL, used for getting data.
 * Update - similar to PUT in REST, or UPDATE in SQL, used for updating.
 * Insert - similar to POST in REST, or INSERT in SQL, used for adding new information.
 * Delete - similar to DELETE in REST, or DELETE or DROP in SQL, used for deleting data.
