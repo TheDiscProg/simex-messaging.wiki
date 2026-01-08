@@ -193,9 +193,11 @@ So, here we have a message that:
 
 Using Simex messages in applications has resulted in a particular architectural design that will be discussed in the next article.
 
+There is a related Scala project for [encoders and decoders](https://github.com/TheDiscProg/simex-messaging-codec) that can encode/decode
+case classes to set the `data` field or read from it. 
+
 # Future Work
 Currently, the Simex library is available for the Scala language. However, here are is a list of future work:
-* Create encoders and decoders that will convert a class objects into the data section and vice versa.
 * Library for Simex message in Typescript.
 * Library for Simex in other languages.
 
