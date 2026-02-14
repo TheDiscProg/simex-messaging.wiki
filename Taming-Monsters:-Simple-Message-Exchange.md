@@ -17,11 +17,11 @@ So, how do we achieve the above goals? One way is by using the Simex message API
 The Simex message is defined in Scala as:
 
 ```
-case class Simex(
+case class Simex[A](
     destination: Endpoint,
     client: Client,
     originator: Originator,
-    data: Vector[Datum]
+    data: A
 ) 
 ```
 And in JSON format as:
@@ -30,7 +30,7 @@ And in JSON format as:
   "destination": {…},
   "client": {…},
   "originator": {…},
-  "data": […]
+  "data": {...}
 }
 ```
 
@@ -154,37 +154,12 @@ Although it is up to each system to determine how to implement these levels of s
 The message TTL can also be used by the system according to some design that is specific to the organisation.
 
 ## Data
-In the Scala class, the data property is simply defined as:
+In the Scala class, the data property is the type parameter:
 ```
-data: Vector[Datum]
-Where the Datum is defined as:
-case class Datum(
-    field: String,
-    check: Option[String],
-    value: Xor[String, Vector[Datum]]
-)
+data: A
+Where the A can be defined as:
+case class SomeType(...)
 ```
-The `Xor` class is a case class like `Either` where it can contain, as above, either a string or another list of `Datum`, but not both nor neither - it must contain one or the other. `Xor` was used rather than `Either` as `Either` can be `Left`, to represent error, or `Right` to contain a successful result. In the case of `Xor`, either values are valid results and does not indicate an error. The use of `Xor` allows us to have nested fields and has a number of other benefits.
-Here is the data field in JSON with example for authentication:
-```
-"data" : [
-  {
-    "field" : "username",
-    "check" : null,
-    "value" : "tester@test.com"
-  },
-  {
-    "field" : "password",
-    "check" : null,
-    "value" : "password1234"
-  }
-]
-```
-So, basically, data contains a list of property name and value, as a string or another list of name/value properties.
-The check field is optional, but could be used. For example, if we want to get some data between a particular range, then the check field can be used to indicate greater than and less than. But, once again, it is up to the software engineers to determine how to use this field.
-Using strings to represent values has a number of advantages:
-* It’s easier to encode and decode as we know that the value is always a string.
-* We can override the toString methods in the classes that we want to encode to remove any ambiguity. For example, “£10.00” is less ambiguous  than 1000, and same for “15 October 2025 13:13:00GMT” than 1760533980000.
 
 # Benefits of Simex Message
 So, here we have a message that:
@@ -192,9 +167,6 @@ So, here we have a message that:
 * Contains not just data but all other information necessary for services to handle and engineers to trace and understand.
 
 Using Simex messages in applications has resulted in a particular architectural design that will be discussed in the next article.
-
-There is a related Scala project for [encoders and decoders](https://github.com/TheDiscProg/simex-messaging-codec) that can encode/decode
-case classes to set the `data` field or read from it. 
 
 # Future Work
 Currently, the Simex library is available for the Scala language. However, here are is a list of future work:
