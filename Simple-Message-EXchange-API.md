@@ -13,8 +13,6 @@ This software is distributed under **GNU General Public License Version 3.**
 To use in a SBT project: 
 _libraryDependencies += "io.github.thediscprog" %% "simex-messaging" % latestVersion_
 
-There is a related library [simex-messaging-codec](https://github.com/TheDiscProg/simex-messaging-codec) for Scala 3.7 or greater that can be used to automatically generate encoders and decoders for your case classes. These can be used to convert between your case classes and the value of `data` field described below.  
-
 ## SIMEX Format
 The message can be in any format, such as JSON, XML, binary, etc. The manner in which a Simex is transmitted 'across the wire'
 is irrelevant. However, the format of the message is important. This library comes with JSON encoders and decoders.
@@ -57,46 +55,13 @@ Normally, the client that made the original request sets the `originator` fields
 the `originator` field remains unchanged.
 
 ### data
-This is a list of `datum`:
-
-* `field` - the name of the field, i.e. `surname` etc.
-* `check` (optional) - optional checks as determined by the application. An example would be `equal to` in a SQL query.
-* `value` - Either a value, or another list of `datum` as defined by `Xor` (Exclusive OR), but not both.
-
-This data should be sufficient for the destination endpoint to carry out the request and prepare the response.
-
-## How to use
-
-`Simex` class is the message used to communicate intention and data. Instances have the following helpful APIs:
-
-* `getUsername`:- Gets an option of username defined in the data
-* `getPassword`:- Gets an option of password defined in the data
-* `getAuthorization`:- Gets the authorization token sent by the client
-* `getRefreshToken`:- Gets an option the refresh token
-* `replaceDatum(datum: Datum)`:- Replaces the datum in the data vector
-* `extractDatumByFieldname(field: String)`:- Gets an option of the datum with the matching field name
-* There is a `checkEndPointValidity` method in the class object to check for endpoint validity
-
-`Simex` object class also has the following helpful methods:
-
-* `serializeToString`:- Converts the message into a JSON formatted string
-* `deSerializeFromString`:- Converts a JSON string back into a Simex message. The result is an `Either[ConversionError, Simex]`
-* `checkEndPointValidity(message: Simex)`:- Checks that the endpoint has the minimum values defined
-* Available in the class object are CIRCE JSON encoder and decoder
+The data is the data type that you want to transmit: `Simex[A]` where `data` is `A`.
 
 ## Using Simex Messaging in your application
-This is available in Github repository - see the Github page on how to include it in your application.
-
-There is also a `SimexTestFixture` trait that can provide helpful methods:
-
-* `endpoint`
-* `client`
-* `originator`
-* `simexMessage`:- a basic message with no data defined
-* `authenticationRequest`:- authentication request with endpoint entity defined as `authorization`
-* `refreshTokenRequest`:- a refresh token request
-* `getMessage(method: Method, entity: Option[String], data: Vector[Datum])`:- Uses `simexMessage`
-* `badSimexJson`:- as the name says!
+`Simex[A]` where `A` is the class that you want to encase. For example:
+```
+ val authRequest: Simex[AuthRequest] = ...
+```
 
 ## Method
 The Method class defines all the methods supported in SIMEX API and has the following helpful methods:
