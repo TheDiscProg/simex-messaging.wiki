@@ -6,5 +6,7 @@ A Scala library for messaging API that can be used for service-service and clien
 ## Installing Simex-messaging
 `libraryDependencies += "io.github.thediscprog" %% "simex-messaging" % "1.1.0"`
 
+From version 1.1.0, the library is available in Scala 2.13, Scala 3.3.7 (LTS), Scala 3.7.X and Scala 3.8.X.
+
 ## Links
 [SIMEX API](https://github.com/TheDiscProg/simex-messaging/wiki/Simple-Message-Exchange-API)
