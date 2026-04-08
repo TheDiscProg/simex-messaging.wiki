@@ -1,6 +1,6 @@
 # SIMEX Messaging API
-A Scala library for messaging API that can be used for service-service and client-service requests/responses.
-_**SIMEX stands for SImple Message EXchange.**_
+A Scala library for messaging API that can be used for service-service and client-service requests/responses. It's protocol agnostic, separates data from the meta-data, and designed for security and event-driven architecture.
+
 
 ## Installing Simex-messaging
 `libraryDependencies += "io.github.thediscprog" %% "simex-messaging" % "1.1.0"`
