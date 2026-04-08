@@ -7,3 +7,4 @@ A Scala library for messaging API that can be used for service-service and clien
 `libraryDependencies += "io.github.thediscprog" %% "simex-messaging" % "1.1.0"`
 
 ## Links
+(SIMEX API)[https://github.com/TheDiscProg/simex-messaging/wiki/Simple-Message-Exchange-API]
