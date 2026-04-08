@@ -10,3 +10,4 @@ From version 1.1.0, the library is available in Scala 2.13, Scala 3.3.7 (LTS), S
 
 ## Links
 [SIMEX API](https://github.com/TheDiscProg/simex-messaging/wiki/Simple-Message-Exchange-API)
+[Simex Architecture](https://github.com/TheDiscProg/simex-messaging/wiki/Simplified-&-Secure-Architecture-based-on-Simex-Messaging)
