@@ -95,7 +95,7 @@ So, here we have a message that:
 * Contains not just data but all other information necessary for services to handle and engineers to trace and understand.
 * Improves traceability in logs - it's easy to see how the system handles are request.
 
-Using Simex messages in applications has resulted in a particular event-driven architectural design.
+Using Simex messages in applications has resulted in a particular event-driven architectural design - see [SIMOA Page for more information.](https://github.com/TheDiscProg/simex-messaging/wiki/Simplified-&-Secure-Architecture-based-on-Simex-Messaging)
 
 
 
